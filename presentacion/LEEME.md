@@ -1,6 +1,6 @@
 # Presentación del examen profesional (HTML)
 
-La presentación parte de una conversión fiel de `Presentacion_TMS_v18.pptx` a HTML, en formato 16:9. Después se rehicieron o agregaron algunas diapositivas a pedido; la sección 6 dice cuáles. En total son **20**.
+La presentación parte de una conversión fiel de `Presentacion_TMS_v18.pptx` a HTML, en formato 16:9. Después se rehicieron o agregaron algunas diapositivas a pedido; la sección 6 dice cuáles. En total son **23**.
 
 Funciona **sin internet**: las fuentes, las imágenes, las figuras 3D y el código están dentro de esta carpeta, con rutas relativas y en UTF-8.
 
@@ -24,7 +24,7 @@ Funciona **sin internet**: las fuentes, las imágenes, las figuras 3D y el códi
 
 - **Control remoto:** un control de presentaciones (*clicker*) funciona sin configurar nada, porque manda Av Pág / Re Pág.
 - **Clic:** un clic izquierdo en la diapositiva también avanza, como en PowerPoint. Un clic sobre una figura 3D hace lo mismo.
-- **Número de diapositiva:** va en el pie de cada una. Al cambiar de diapositiva aparece unos segundos un contador «N / 20» en la esquina, y abajo hay una barra de progreso delgada.
+- **Número de diapositiva:** va en el pie de cada una. Al cambiar de diapositiva aparece unos segundos un contador «N / 23» en la esquina, y abajo hay una barra de progreso delgada.
 - **Cursor:** se oculta solo tras 2 s sin mover el ratón.
 - **Recargar:** la dirección termina en `#N` (por ejemplo `index.html#12`), así que si recargas vuelves a la misma diapositiva.
 
@@ -41,7 +41,7 @@ Funciona **sin internet**: las fuentes, las imágenes, las figuras 3D y el códi
 
 ## 2. Notas del orador
 
-- El `.pptx` v18 **no trae notas**: sus páginas de notas solo tienen el número de la diapositiva. Por eso `js/notas.js` está vacío, listo para escribir (números del 1 al 20).
+- El `.pptx` v18 **no trae notas**: sus páginas de notas solo tienen el número de la diapositiva. Por eso `js/notas.js` está vacío, listo para escribir (números del 1 al 23).
 - Para escribirlas, abre `js/notas.js` con el Bloc de notas (o cualquier editor) y escribe el texto entre las comillas invertidas de cada número, por ejemplo ``3: `Aquí hablo de la TMS…`,``. Los saltos de línea se respetan. Guarda en UTF-8, que es lo predeterminado en el Bloc de notas de Windows 10 y 11.
 - Durante la presentación, pulsa **N**. Se abre otra ventana con:
   - la diapositiva actual y la siguiente;
@@ -60,7 +60,7 @@ Funciona **sin internet**: las fuentes, las imágenes, las figuras 3D y el códi
    - Márgenes: **Ninguno**.
    - Activa **Gráficos de fondo**.
    - Desactiva **Encabezados y pies de página**.
-4. Guarda. Salen **20 páginas de 10 × 5,625 pulgadas** (16:9), una diapositiva por página, sin la barra de progreso ni el contador.
+4. Guarda. Salen **23 páginas de 10 × 5,625 pulgadas** (16:9), una diapositiva por página, sin la barra de progreso ni el contador.
 
 El tamaño de página lo fija la propia presentación (`@page` en `css/presentacion.css`). Si el diálogo ofrece *Tamaño del papel*, déjalo en el predeterminado.
 
@@ -115,7 +115,7 @@ Si ves el marco en blanco o un error:
 
 ```
 presentacion/
-├── index.html            ← la presentación (20 diapositivas; el diagrama de flujo va dentro, como SVG)
+├── index.html            ← la presentación (23 diapositivas; el diagrama de flujo va dentro, como SVG)
 ├── orador.html           ← vista del orador (se abre con N)
 ├── LEEME.md              ← este archivo
 ├── css/presentacion.css  ← lienzo 16:9, pasos, estilos e impresión
@@ -125,6 +125,8 @@ presentacion/
 ├── img/                  ← imágenes del .pptx (dNN-… = diapositiva NN del .pptx) y capturas nuevas (nNN-… = diapositiva NN)
 │   └── reemplazadas/     ← imágenes del .pptx que ya no se usan (mesa CNC, IoT, capturas viejas, diagramas y el entidad-relación viejo)
 ├── figuras/              ← bobinas.html, sistema.html y sus imágenes de respaldo
+├── productividad/        ← póster y reconocimiento del CMIC 2026 en PDF (se abren con clic desde las diapositivas 22 y 23)
+├── herramientas/         ← recorrer.mjs: recorre todas las diapositivas y reporta errores
 └── fuentes/              ← Gelasio y Carlito (WOFF2) con su licencia OFL
 ```
 
@@ -136,7 +138,7 @@ presentacion/
 - **Plantilla:** la barra guinda, el pie, el número y el círculo decorativo vienen del diseño «SOLO_TITULO», y la portada del diseño «PORTADA».
 - **Comprobación:** las 17 diapositivas del original se compararon una por una con el PDF exportado de PowerPoint.
 
-**Diapositivas iguales al original:** 1 (portada), 3 (introducción), 5 (problemática) y 6 (justificación). El índice (2) es igual salvo los números, que se actualizaron, y la tarjeta nueva «19 · Problemáticas y conclusión».
+**Diapositivas iguales al original:** 1 (portada), 3 (introducción), 5 (problemática) y 6 (justificación). El índice (2) es igual salvo los números, que se actualizaron, y la tarjeta 19, que ahora dice «Problemáticas, conclusión y futuro» y remite a la 21, la 22 y la 23.
 
 **Diapositivas nuevas o rehechas, a pedido:**
 
@@ -152,6 +154,9 @@ presentacion/
 | 16 y 17 | El mismo diseño, con los mismos nombres de las tarjetas y los mismos logos; se corrigieron los textos que no coincidían con el sistema (ver abajo) |
 | 18 | El mismo diseño; el diagrama entidad-relación se redibujó con el esquema real (`server/setup_db.sql`) y la tarjeta derecha describe sus seis tablas |
 | 20 | Nueva: conclusión, con la animación del sistema |
+| 21 | Nueva (2026-11-28, pedida por el asesor): trabajo a futuro, en tres columnas |
+| 22 | Nueva (2026-11-28, pedida por el asesor): productividad, con el póster del CMIC 2026, sus datos y la referencia en formato IEEE |
+| 23 | Nueva (2026-11-28): el reconocimiento del CMIC 2026, en grande |
 
 **Capturas de las diapositivas 9 y 10** (2026-11-27):
 
@@ -166,6 +171,11 @@ presentacion/
 - **Tiempo real:** SSE, en lugar de «HTTP/WS».
 - **Contraseñas:** scrypt.
 - **Cifra de latencia:** se quitó «de 3 h a 30 min», que no está registrada.
+
+**Diapositivas 21 a 23** (2026-11-28):
+
+- **Trabajo a futuro (21):** sale de los pendientes de `CLAUDE.md` (apagones de la Pico 2 W, finales de carrera, error posicional de ±1 mm y holgura, solución salina, varias lecturas por punto y «Medir cero», previsualizador en la app móvil) y del póster del CMIC 2026 (sensor Hall de 3 ejes con el filtro MFB de Bessel y las cerca de 3 h que hoy toman nueve cuadrantes).
+- **Productividad (22 y 23):** participación en modalidad póster en el Congreso Multidisciplinario IEEE Cinvestav (CMIC) 2026, Simposio de Propagación y Antenas, 16 de octubre de 2026, Cinvestav Zacatenco. Las imágenes `img/n22-poster-cmic2026.jpg` (150 ppp) y `img/n22-reconocimiento-cmic2026.jpg` (130 ppp) salieron de los PDF, que están en `productividad/`. La 22 lleva el póster y la 23 el reconocimiento; un clic en cualquiera abre su PDF en otra pestaña (no avanza la diapositiva). Nombres en formato IEEE: iniciales del nombre y apellidos completos (los dos apellidos unidos con guion se conservan): «C. G. Pérez-Nava, M. Silva-Hernández y P. Martínez-Ortiz». Referencia: autores, “Título,” presentado en el 3.er Congreso Multidisciplinario IEEE Cinvestav (CMIC 2026), Ciudad de México, México, 16 oct. 2026. «3.er» sale del pie del póster.
 
 **Datos de la conclusión y de las problemáticas** (todos salen de `CLAUDE.md`):
 

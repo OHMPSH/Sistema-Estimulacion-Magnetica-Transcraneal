@@ -2,7 +2,7 @@
 
 Este archivo es la fuente de contexto para cualquier sesión de Claude que trabaje en este repositorio. Léelo completo antes de tocar código. Al terminar una fase, **actualiza la sección "Estado de las fases"** (y lo que haya cambiado en las demás secciones) para que la siguiente sesión parta del estado real.
 
-Los prompts de cada fase están en [docs/prompts-sesiones.md](docs/prompts-sesiones.md). **Los cambios posteriores a la base (2026-11-24 en adelante) están en la sección 0.11.** **Las 8 fases están hechas** (ver la sección 6). **La versión funcional en la mesa quedó registrada el 2026-11-23 en la sección 0**: empieza por ahí; lo que queda está en 0.9 y en las notas de la Fase 8. **Es la base de referencia para las mejoras: el punto de restauración y cómo regresar a él están en 0.10.**
+Los prompts de cada fase están en [docs/prompts-sesiones.md](docs/prompts-sesiones.md). **Los cambios posteriores a la base (2026-11-24 en adelante) están en la sección 0.11.** **Las 8 fases están hechas** (ver la sección 6). **La versión funcional en la mesa quedó registrada el 2026-11-23 en la sección 0**: empieza por ahí; lo que queda está en 0.9 y en las notas de la Fase 8. **Es la base de referencia para las mejoras: el punto de restauración y cómo regresar a él están en 0.10.** **La presentación del examen profesional (`presentacion/`, publicada en GitHub Pages) está en la sección 0.12.**
 
 ---
 
@@ -126,7 +126,7 @@ Las demás sesiones de esos días (89–91, 95–107, 110–112, 114, 115, 118, 
 - **(2026-11-25) Apagones esporádicos de la Pico 2 W — pendiente de trabajar.** El usuario confirmó que la 2.4, la corrección del ritmo del previsualizador y la escala ×2 del frontend funcionan (ya con commit). Pero a veces la Pico se apaga sola sin motivo aparente; a veces vuelve a prender sola, y si no, al sacarla del shield prende y al volver a conectarla funciona otra vez. Pasa seguido. Sospechas a revisar después (sin diagnóstico todavía): alimentación o contacto del shield (ya hubo un problema de tierras el 2026-11-18), picos de consumo del radio Wi-Fi y ruido de los TB6600.
 - (2026-11-24) Probar en la mesa la 2.4: Z subiendo, regreso al descanso y el previsualizador (ver 0.11). Adaptar la app móvil a los nombres X ↔ Y y al previsualizador cuando el usuario lo pida.
 
-- Instalar en la Raspberry Pi 5 con `COMANDOS.md` y decidir cómo entra la app móvil (puerto 4000 con `HOST=0.0.0.0`, o no).
+- Instalar en la Raspberry Pi 5 con `COMANDOS.md` y decidir cómo entra la app móvil (puerto 4000 con `HOST=0.0.0.0`, o no). **(2026-11-27) El usuario confirmó que ya está instalado en la Pi 5 y que la app se probó en un teléfono, sin dar fecha ni detalles: falta registrar cómo quedó (HOST, Nginx, puerto de la app).**
 - Unificar la posición de descanso (0, 0, 0) en la página, los README, el instructivo y los comentarios, cuando el usuario lo pida.
 - Actualizar los README de la tabla 0.8 y `docs/tesis/`, cuando el usuario lo pida.
 - Medir numéricamente el error posicional (±1 mm) y la holgura; dejar registrada la prueba de Detener a mitad de un movimiento con la Pico 2 W.
@@ -210,6 +210,75 @@ Pedido del usuario. Firmware **`pico-tms-2.4`**. **Sin migraciones ni cambios en
 **Corrección de escala de los rieles (2026-11-24, solo frontend, sin commit).** El usuario midió que los mm del sistema están al doble (400 mm en la página = 200 mm reales) y pidió corregirlo **solo en la página**, sin tocar la Pico, el servidor ni la lógica. `frontend/src/utils/escalaMM.js` (`FACTOR_MM = 2`; con 1 se quita): lo que el usuario escribe se multiplica ×2 al mandarlo y lo que llega del servidor se divide ÷2 al mostrarlo, solo en la frontera con la API: `useSesionActiva` (sesión, lecturas, iniciar con zona y paso), `ConfigContext` (`barrido`: límites y paso predeterminado, sin el standoff; `general`: inicio; también el SSE y al guardar), `HistorialPage` (lista, notas, lecturas de la sábana, filtro de paso) y `CalibracionPage` (objetivo, límites, posición; el PATCH ×2). Textos de Configuración con el recorrido real (X 0–281, Y 0–205, Z 0–44 mm). **Siguen en mm del sistema:** el CSV (lo genera el servidor), los mensajes 422 del servidor, la base, el firmware y los logs de Thonny. Verificado: `vite build` y en el navegador contra el servidor del usuario (límites 400 × 500 × 60 → 200 × 250 × 30; sesión 127 con paso 30 → 15 mm).
 
 **Pruebas pendientes en la mesa:** con Z abajo, cargar los archivos de `firmware/` (incluido `calibracion.py`) y comprobar el latido `pico-tms-2.4`; un barrido pequeño con 2–3 planos (Z debe **subir**) y regreso al descanso (X e Y primero, Z baja al final); Detener a mitad de un movimiento; el previsualizador (mover cada slider, ver lecturas, terminar); `prueba_calibracion.py` con Z = 5 debe subir.
+
+### 0.12 Presentación del examen profesional (`presentacion/`, 2026-11-25 a 28)
+
+Sin cambios en el sistema (`server/`, `frontend/`, `firmware/`, `app/`, `nginx/`) ni en la base: `tms_db` solo se leyó. Todo está en `main` de GitHub (lo subió el usuario).
+
+**Qué es:**
+
+- `presentacion/` es la presentación del examen en HTML: 16:9, 23 diapositivas y sin conexión.
+- Parte de una conversión fiel de `Presentacion_TMS_v18.pptx`, con diapositivas rehechas o nuevas a pedido del usuario.
+- Se abre con doble clic en `index.html` (Chrome o Edge).
+- `presentacion/LEEME.md` explica cómo presentarla, las notas del orador (tecla N), el PDF (Ctrl + P, 23 páginas), los pasos y las figuras, y qué cambió frente al pptx.
+- **Es distinta de `docs/presentacion/`** (las figuras de Anatomy y su `03-anatomy/ESTADO-FIGURA.md`), que no se toca salvo para copiar de ahí lo que el usuario pida.
+
+**Publicada en GitHub Pages:** https://ohmpsh.github.io/Sistema-Estimulacion-Magnetica-Transcraneal/
+
+- Sale de la rama huérfana `gh-pages`, con solo el contenido de `presentacion/` y un `.nojekyll`. La subió Claude a pedido del usuario el 2026-11-27, y Pages se activó solo; el repo es público.
+- **No se actualiza con `main`.** Para actualizarla:
+  1. `git archive main presentacion | tar -x -C <carpeta temporal> --strip-components=1` y `touch .nojekyll`;
+  2. en esa carpeta, `git init -b gh-pages`, un commit y `git push -f git@github.com:OHMPSH/Sistema-Estimulacion-Magnetica-Transcraneal.git gh-pages`.
+
+**Diapositivas:**
+
+| N.º | Contenido |
+|---|---|
+| 1–3, 5, 6 | Las del pptx |
+| 2 | Índice, con los números corridos y la tarjeta 19 («Problemáticas, conclusión y futuro», remite a la 21, la 22 y la 23) |
+| 4 | Bobinas y su campo (Fig. D3, Bz); un paso sube las sábanas |
+| 7 | Objetivo general, en grande, con el modelo 3D del sistema; llega en capas y un paso lo arma y mide |
+| 8 | Objetivos específicos a la izquierda; el mismo modelo, midiendo, a la derecha |
+| 9 | Capturas nuevas del dashboard en tres pasos |
+| 10 | Historial en dos pasos |
+| 11 | Diagrama de flujo corregido, en cuatro bloques, como SVG en línea |
+| 12–15 | Cada bloque con su animación: acercamiento al módulo; lotes de la Pico a la laptop y al teléfono (dos veces); pantalla con sábanas |
+| 16–17 | Tecnologías, con los textos corregidos y los mismos nombres y logos |
+| 18 | Base de datos, con el entidad-relación real de `setup_db.sql` |
+| 19 | Problemáticas en el desarrollo |
+| 20 | Conclusión, con una animación en ciclo del sistema |
+| 21 | Trabajo a futuro (2026-11-28, lo pidió el asesor): tres columnas (mesa y electrónica, medición, software y validación) con los pendientes de 0.9 y del póster |
+| 22 | Productividad (2026-11-28, lo pidió el asesor): el póster del CMIC 2026 con sus datos y la referencia en formato IEEE; un clic abre su PDF (`presentacion/productividad/`) |
+| 23 | Reconocimiento del CMIC 2026, en grande (el usuario pidió separarlo al final) |
+
+**Figuras** (copias en `presentacion/figuras/` con un agregado final marcado «añadido en presentacion/»; las fuentes de `docs/` no cambiaron):
+
+- `bobinas.html`: `?diapo=1&solo=1&comp=z&bajada=1`.
+- `sistema.html`: `?diapo=1&guion=capas|medir|etapa2|etapa3|etapa4|bucle`.
+- Cada una lleva su imagen de respaldo PNG, que se usa en el PDF y en la vista del orador.
+
+**Pasos:** `data-pasos` en la sección y `data-desde` / `data-hasta` en las piezas. La presentación manda `{tipo:'paso'}` a los iframes, y las figuras y la ventana del orador le devuelven `{tipo:'tecla'}`.
+
+**Capturas de las diapositivas 9 y 10:**
+
+- Frontend compilado aparte, sin tocar `frontend/`, contra un servidor de prueba en el 4100 y una MariaDB temporal en el 3307. La temporal se borró.
+- Se usó la sesión real 126, reproducida con su número, y la sábana de la 124.
+
+**Datos y decisiones:**
+
+- **Cifras:** todas salen de esta guía o de la base. Ejemplos: el barrido de 777 puntos en 9,4 min (sesión 113) y los recorridos de 281 × 205 × 44 mm reales.
+- **Conclusión:** da por cumplidos los cinco objetivos, porque el usuario confirmó la Pi 5 y la app (ver 0.9).
+- **Sin comprobar, dejados como en el pptx:** «Alimentación 5 V/12 V y PCB», «Raspberry Pi 5 (8 GB) con SSD» y «Equipo existente».
+- **Logo de «Firmware»:** el de C++ se conservó a pedido, aunque el texto diga MicroPython.
+
+**Productividad (dato del usuario, 2026-11-28):** póster «Arquitectura integral para la automatización y monitoreo remoto de mediciones electromagnéticas en experimentos de estimulación magnética transcraneal» (C. G. Pérez-Nava, M. Silva-Hernández, P. Martínez-Ortiz), Simposio de Propagación y Antenas del Congreso Multidisciplinario IEEE Cinvestav (CMIC) 2026, 16 de octubre de 2026, Cinvestav Zacatenco. El póster y el reconocimiento están en `presentacion/productividad/` (copias de los PDF que dio el usuario). El póster afirma que medir nueve cuadrantes con el método actual toma cerca de 3 h; la diapositiva 21 usa esa cifra como dato del póster. Nombres en formato IEEE: iniciales del nombre y apellidos completos (los dos apellidos unidos con guion se conservan): «C. G. Pérez-Nava, M. Silva-Hernández y P. Martínez-Ortiz». Referencia: autores, “Título,” presentado en el 3.er Congreso Multidisciplinario IEEE Cinvestav (CMIC 2026), Ciudad de México, México, 16 oct. 2026. «3.er» sale del pie del póster. La rama `gh-pages` se volvió a subir el 2026-11-28 (commit `6e35917`) con las 23 diapositivas, armada desde la carpeta de trabajo (sin `herramientas/`), porque la 21 a la 23 todavía no tenían commit en `main`.
+
+**Verificación (2026-11-27):**
+
+- `presentacion/herramientas/recorrer.mjs` recorre las 20 diapositivas y sus pasos con el `headless_shell` de Playwright por CDP, y reporta errores e imágenes rotas.
+- Sin errores en una copia limpia de `origin/main` y en el enlace de Pages.
+- PDF de 23 páginas de 10 × 5,625 in (2026-11-28).
+- **Sin probar:** en Windows y en un teléfono.
 
 ---
 
