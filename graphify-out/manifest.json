@@ -348,9 +348,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795631518.8243682,
-    "seen": 1795814657.852057,
-    "ast_hash": "33992f1f43fcd1f0f3bd631f81b09ae0",
+    "mtime": 1795906103.752039,
+    "seen": 1795906186.4405086,
+    "ast_hash": "aeb50dccfc3752eedb5a3386c7f30368",
     "semantic_hash": ""
   },
   "COMANDOS.md": {
@@ -1650,9 +1650,9 @@
     "semantic_hash": ""
   },
   "presentacion/js/notas.js": {
-    "mtime": 1795812940.074709,
-    "seen": 1795814657.851944,
-    "ast_hash": "863095cd885a3b93bc90b5f5aca38198",
+    "mtime": 1795905774.5015845,
+    "seen": 1795906186.4403942,
+    "ast_hash": "8cddfb358a206d2e2cacbe0ae14ef409",
     "semantic_hash": ""
   },
   "presentacion/js/orador.js": {
@@ -1878,9 +1878,9 @@
     "semantic_hash": ""
   },
   "presentacion/LEEME.md": {
-    "mtime": 1795813786.7507904,
-    "seen": 1795814657.8521612,
-    "ast_hash": "19b637d1ca34beaf55d41c23695d025b",
+    "mtime": 1795905830.2783644,
+    "seen": 1795906186.4406207,
+    "ast_hash": "b471d5e7fe6217e97279b4228e0f1036",
     "semantic_hash": ""
   },
   "presentacion/figuras/bobinas.html": {
@@ -1908,9 +1908,9 @@
     "semantic_hash": ""
   },
   "presentacion/index.html": {
-    "mtime": 1795813762.4589097,
-    "seen": 1795814657.8521686,
-    "ast_hash": "c43b577fdc2b10dcb814a2705c7b8d32",
+    "mtime": 1795905798.9739487,
+    "seen": 1795906186.4406285,
+    "ast_hash": "87eae4aea9385c10b925f6cea07d234f",
     "semantic_hash": ""
   },
   "presentacion/orador.html": {
@@ -2379,6 +2379,36 @@
     "mtime": 1795655007.8114882,
     "seen": 1795814657.8523512,
     "ast_hash": "3191727f218a6d49e2a85a4105a9c980",
+    "semantic_hash": ""
+  },
+  "presentacion/herramientas/recorrer.mjs": {
+    "mtime": 1795904523.9054768,
+    "seen": 1795906186.440391,
+    "ast_hash": "41926b5e03e825459a5fcd71e0275cd4",
+    "semantic_hash": ""
+  },
+  "presentacion/productividad/poster-CMIC2026.pdf": {
+    "mtime": 1795904517.540841,
+    "seen": 1795906186.4406319,
+    "ast_hash": "a8a18917eb86db246566f75f2acb3a59",
+    "semantic_hash": ""
+  },
+  "presentacion/productividad/reconocimiento-CMIC2026.pdf": {
+    "mtime": 1795904517.5448415,
+    "seen": 1795906186.4406338,
+    "ast_hash": "5efc8883f198d0b1d7ec97dd4700e8f2",
+    "semantic_hash": ""
+  },
+  "presentacion/img/n22-poster-cmic2026.jpg": {
+    "mtime": 1795904471.7356572,
+    "seen": 1795906186.4408147,
+    "ast_hash": "165e3ef00bc0983ce955311d3e50eebc",
+    "semantic_hash": ""
+  },
+  "presentacion/img/n22-reconocimiento-cmic2026.jpg": {
+    "mtime": 1795904471.955685,
+    "seen": 1795906186.4408164,
+    "ast_hash": "9f73be299050aedfe6dc4d9fb6ff333d",
     "semantic_hash": ""
   },
   "app/package-lock.json": {
