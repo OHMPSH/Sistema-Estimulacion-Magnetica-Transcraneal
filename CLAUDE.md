@@ -234,7 +234,7 @@ Sin cambios en el sistema (`server/`, `frontend/`, `firmware/`, `app/`, `nginx/`
 
 | N.º | Contenido |
 |---|---|
-| 1–3, 5, 6 | Las del pptx |
+| 1–3, 5, 6 | Las del pptx. La portada (1) dice desde el 2026-11-28 «Asesores: Dr. Pedro Martínez Ortiz · Ing. María Ivonne Gutiérrez Villalba» (la asesora solo va ahí, no en el póster de la 22) |
 | 2 | Índice, con los números corridos y la tarjeta 19 («Problemáticas, conclusión y futuro», remite a la 21, la 22 y la 23) |
 | 4 | Bobinas y su campo (Fig. D3, Bz); un paso sube las sábanas |
 | 7 | Objetivo general, en grande, con el modelo 3D del sistema; llega en capas y un paso lo arma y mide |
@@ -247,8 +247,8 @@ Sin cambios en el sistema (`server/`, `frontend/`, `firmware/`, `app/`, `nginx/`
 | 18 | Base de datos, con el entidad-relación real de `setup_db.sql` |
 | 19 | Problemáticas en el desarrollo |
 | 20 | Conclusión, con una animación en ciclo del sistema |
-| 21 | Trabajo a futuro (2026-11-28, lo pidió el asesor): tres columnas (mesa y electrónica, medición, software y validación) con los pendientes de 0.9 y del póster |
-| 22 | Productividad (2026-11-28, lo pidió el asesor): el póster del CMIC 2026 con sus datos y la referencia en formato IEEE; un clic abre su PDF (`presentacion/productividad/`) |
+| 21 | Trabajo a futuro (2026-11-28, lo pidió el asesor): tres columnas (mesa y electrónica, medición, software y validación) con los pendientes de 0.9 y del póster. El de los apagones de la Pico 2 W se quitó a pedido del usuario (2026-11-28); siguen en la 19 como problemática «en estudio» |
+| 22 | Productividad (2026-11-28, lo pidió el asesor): el póster del CMIC 2026 con sus datos (sin la referencia IEEE: se quitó el 2026-11-28 a pedido del usuario, y los datos se centraron junto al póster); un clic abre su PDF (`presentacion/productividad/`) |
 | 23 | Reconocimiento del CMIC 2026, en grande (el usuario pidió separarlo al final) |
 
 **Figuras** (copias en `presentacion/figuras/` con un agregado final marcado «añadido en presentacion/»; las fuentes de `docs/` no cambiaron):
@@ -256,6 +256,10 @@ Sin cambios en el sistema (`server/`, `frontend/`, `firmware/`, `app/`, `nginx/`
 - `bobinas.html`: `?diapo=1&solo=1&comp=z&bajada=1`.
 - `sistema.html`: `?diapo=1&guion=capas|medir|etapa2|etapa3|etapa4|bucle`.
 - Cada una lleva su imagen de respaldo PNG, que se usa en el PDF y en la vista del orador.
+
+**Alineación del texto (2026-11-28, pedido del usuario):** justificados los párrafos de varias líneas con ancho suficiente (3, 5, 6, 8, 19 y 20) y el objetivo general de la 7 (a pedido); a la izquierda los títulos, etiquetas, listas y las columnas o tarjetas angostas (16, 17, 18, 21 y los bloques 11–15), donde justificar abría huecos; centrados las insignias y el pie del diagrama de la 18; sin separación silábica (Chrome no la aplica en español de forma fiable). Detalle en `presentacion/LEEME.md`, sección 6.
+
+**Términos y siglas (2026-11-28, pedido del usuario):** traducidos los anglicismos innecesarios (drivers → controladores, phantoms → modelos físicos, Edge Computing, app, shield, Sensado, 3-DOF, STEP/DIR, WLAN, seq); se quedan Dashboard (decisión del usuario), backend y frontend, y términos técnicos sin equivalente usual. Los objetivos (7 y 8) no se tocan: deben coincidir con el protocolo. Cada sigla se describe una vez: en el texto corrido (ESIME, IoT, SAVD, MVC, USB, MFB) o en una nota `.nota-siglas` en la esquina inferior (8, 12–18 y 22; la de la 8 tiene SQL y MVC, que así queda descrito dos veces, a pedido del usuario). Lista completa en `presentacion/LEEME.md`, sección 6.
 
 **Pasos:** `data-pasos` en la sección y `data-desde` / `data-hasta` en las piezas. La presentación manda `{tipo:'paso'}` a los iframes, y las figuras y la ventana del orador le devuelven `{tipo:'tecla'}`.
 
@@ -271,7 +275,7 @@ Sin cambios en el sistema (`server/`, `frontend/`, `firmware/`, `app/`, `nginx/`
 - **Sin comprobar, dejados como en el pptx:** «Alimentación 5 V/12 V y PCB», «Raspberry Pi 5 (8 GB) con SSD» y «Equipo existente».
 - **Logo de «Firmware»:** el de C++ se conservó a pedido, aunque el texto diga MicroPython.
 
-**Productividad (dato del usuario, 2026-11-28):** póster «Arquitectura integral para la automatización y monitoreo remoto de mediciones electromagnéticas en experimentos de estimulación magnética transcraneal» (C. G. Pérez-Nava, M. Silva-Hernández, P. Martínez-Ortiz), Simposio de Propagación y Antenas del Congreso Multidisciplinario IEEE Cinvestav (CMIC) 2026, 16 de octubre de 2026, Cinvestav Zacatenco. El póster y el reconocimiento están en `presentacion/productividad/` (copias de los PDF que dio el usuario). El póster afirma que medir nueve cuadrantes con el método actual toma cerca de 3 h; la diapositiva 21 usa esa cifra como dato del póster. Nombres en formato IEEE: iniciales del nombre y apellidos completos (los dos apellidos unidos con guion se conservan): «C. G. Pérez-Nava, M. Silva-Hernández y P. Martínez-Ortiz». Referencia: autores, “Título,” presentado en el 3.er Congreso Multidisciplinario IEEE Cinvestav (CMIC 2026), Ciudad de México, México, 16 oct. 2026. «3.er» sale del pie del póster. La rama `gh-pages` se volvió a subir el 2026-11-28 (commit `6e35917`) con las 23 diapositivas, armada desde la carpeta de trabajo (sin `herramientas/`), porque la 21 a la 23 todavía no tenían commit en `main`.
+**Productividad (dato del usuario, 2026-11-28):** póster «Arquitectura integral para la automatización y monitoreo remoto de mediciones electromagnéticas en experimentos de estimulación magnética transcraneal» (C. G. Pérez-Nava, M. Silva-Hernández, P. Martínez-Ortiz), Simposio de Propagación y Antenas del Congreso Multidisciplinario IEEE Cinvestav (CMIC) 2026, 16 de octubre de 2026, Cinvestav Zacatenco. El póster y el reconocimiento están en `presentacion/productividad/` (copias de los PDF que dio el usuario). El póster afirma que medir nueve cuadrantes con el método actual toma cerca de 3 h; la diapositiva 21 usa esa cifra como dato del póster. Nombres en formato IEEE: iniciales del nombre y apellidos completos (los dos apellidos unidos con guion se conservan): «C. G. Pérez-Nava, M. Silva-Hernández y P. Martínez-Ortiz». La tarjeta con la referencia (se quitó de la diapositiva el 2026-11-28) decía: autores, “Título,” presentado en el 3.er Congreso Multidisciplinario IEEE Cinvestav (CMIC 2026), Ciudad de México, México, 16 oct. 2026. «3.er» sale del pie del póster. La rama `gh-pages` se volvió a subir el 2026-11-28 (commit `6e35917`) con las 23 diapositivas, armada desde la carpeta de trabajo (sin `herramientas/`), porque la 21 a la 23 todavía no tenían commit en `main`.
 
 **Verificación (2026-11-27):**
 

@@ -35,6 +35,20 @@
         "presentacion"
       ],
       "port": 8765
+    },
+    {
+      "name": "presentacion-windows",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "presentacion"
+      ],
+      "port": 8765
     }
   ]
 }

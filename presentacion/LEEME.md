@@ -140,6 +140,24 @@ presentacion/
 
 **Diapositivas iguales al original:** 1 (portada), 3 (introducción), 5 (problemática) y 6 (justificación). El índice (2) es igual salvo los números, que se actualizaron, y la tarjeta 19, que ahora dice «Problemáticas, conclusión y futuro» y remite a la 21, la 22 y la 23.
 
+**Cambios del 2026-11-28 sobre esas diapositivas:**
+
+- **Portada (1):** la línea de asesores dice «Asesores: Dr. Pedro Martínez Ortiz · Ing. María Ivonne Gutiérrez Villalba». La asesora solo va en la portada; los autores del póster (diapositiva 22) no cambian.
+- **Alineación del texto en toda la presentación:**
+  - **Justificado:** los párrafos de varias líneas con ancho suficiente: diapositivas 3, 5, 6, 8, 19 y 20, y el objetivo general de la 7 (a pedido, aunque abre algo de espacio entre palabras).
+  - **A la izquierda:** títulos, subtítulos, etiquetas, listas cortas y los textos de columnas o tarjetas angostas (16, 17, 18, 21 y los bloques del diagrama, 11 a 15). En esas columnas, el justificado abría huecos grandes entre palabras.
+  - **Centrado:** números de las insignias, palomitas y el pie «Diagrama entidad-relación» (18).
+  - **A la derecha:** el número de diapositiva del pie.
+  - No se usa separación silábica automática: Chrome no siempre la aplica en español, y así el texto corta igual en cualquier equipo.
+- **Justificación (6):** se quitó un espacio inicial que dejaba el primer subtítulo corrido a la derecha.
+- **Términos en inglés y siglas (pedido del usuario):**
+  - **Traducidos:** «drivers» → controladores (11, 12, 17, 19); «phantoms» → modelos físicos (3, 17, 21); «Edge Computing» → cómputo en el borde (3); «app» → aplicación (16, 20, 21); «shield» → placa de expansión (19); «Sensado» → Sensor y «Posicionador 3-DOF» → Posicionador de 3 ejes (17); «STEP / DIR» → paso / dirección y «Wi-Fi (WLAN)» → Red Wi-Fi local (diagrama); se quitaron «(seq)» del diagrama y «ES Modules» de la 16; en la 18, «seq» → número de secuencia.
+  - **Se quedan a propósito:** «Dashboard» (decisión del usuario: es el nombre de las capturas), «backend» y «frontend» (vienen en los objetivos), y términos técnicos sin equivalente usual (firmware, token, hash, cookie, proxy, software, hardware), además de nombres de productos.
+  - **Objetivos (7 y 8):** no se tocaron, para que coincidan con el protocolo registrado.
+  - **Cada sigla se describe una vez.** En el texto corrido, ahí mismo: ESIME (1), IoT y SAVD (3), MVC (6), USB (19) y MFB (21); TMS ya venía en el título. En el diagrama, las tarjetas y las tablas no cabe, así que va en una nota pequeña en la esquina inferior, junto al número de diapositiva: SQL y MVC (8, a pedido: los objetivos no se tocan, así que sus siglas van abajo; MVC también queda descrito en el texto de la 6); NEMA e I2C (12); PIO, DMA y HTTP (13); HTTPS, API REST y UTC (14); SSE, 3D y CSV (15); JSON (16); PCB y SSD (17); PK, FK y SHA-256 (18); IEEE y Cinvestav (22). La 11 es el resumen del diagrama y sus siglas se describen en los acercamientos (12 a 15).
+  - **Reacomodo:** en la 21 bajaron los dos últimos pendientes de «Medición», porque el primero creció una línea.
+- **Trabajo a futuro (21):** se quitó el pendiente «Eliminar los apagones esporádicos de la Pico 2 W»; la columna «Mesa y electrónica» queda con dos (finales de carrera y error posicional).
+
 **Diapositivas nuevas o rehechas, a pedido:**
 
 | N.º | Qué cambió |
@@ -155,7 +173,7 @@ presentacion/
 | 18 | El mismo diseño; el diagrama entidad-relación se redibujó con el esquema real (`server/setup_db.sql`) y la tarjeta derecha describe sus seis tablas |
 | 20 | Nueva: conclusión, con la animación del sistema |
 | 21 | Nueva (2026-11-28, pedida por el asesor): trabajo a futuro, en tres columnas |
-| 22 | Nueva (2026-11-28, pedida por el asesor): productividad, con el póster del CMIC 2026, sus datos y la referencia en formato IEEE |
+| 22 | Nueva (2026-11-28, pedida por el asesor): productividad, con el póster del CMIC 2026 y sus datos (la referencia en formato IEEE se quitó el 2026-11-28, a pedido) |
 | 23 | Nueva (2026-11-28): el reconocimiento del CMIC 2026, en grande |
 
 **Capturas de las diapositivas 9 y 10** (2026-11-27):
@@ -174,8 +192,8 @@ presentacion/
 
 **Diapositivas 21 a 23** (2026-11-28):
 
-- **Trabajo a futuro (21):** sale de los pendientes de `CLAUDE.md` (apagones de la Pico 2 W, finales de carrera, error posicional de ±1 mm y holgura, solución salina, varias lecturas por punto y «Medir cero», previsualizador en la app móvil) y del póster del CMIC 2026 (sensor Hall de 3 ejes con el filtro MFB de Bessel y las cerca de 3 h que hoy toman nueve cuadrantes).
-- **Productividad (22 y 23):** participación en modalidad póster en el Congreso Multidisciplinario IEEE Cinvestav (CMIC) 2026, Simposio de Propagación y Antenas, 16 de octubre de 2026, Cinvestav Zacatenco. Las imágenes `img/n22-poster-cmic2026.jpg` (150 ppp) y `img/n22-reconocimiento-cmic2026.jpg` (130 ppp) salieron de los PDF, que están en `productividad/`. La 22 lleva el póster y la 23 el reconocimiento; un clic en cualquiera abre su PDF en otra pestaña (no avanza la diapositiva). Nombres en formato IEEE: iniciales del nombre y apellidos completos (los dos apellidos unidos con guion se conservan): «C. G. Pérez-Nava, M. Silva-Hernández y P. Martínez-Ortiz». Referencia: autores, “Título,” presentado en el 3.er Congreso Multidisciplinario IEEE Cinvestav (CMIC 2026), Ciudad de México, México, 16 oct. 2026. «3.er» sale del pie del póster.
+- **Trabajo a futuro (21):** sale de los pendientes de `CLAUDE.md` (finales de carrera, error posicional de ±1 mm y holgura, solución salina, varias lecturas por punto y «Medir cero», previsualizador en la app móvil) y del póster del CMIC 2026 (sensor Hall de 3 ejes con el filtro MFB de Bessel y las cerca de 3 h que hoy toman nueve cuadrantes).
+- **Productividad (22 y 23):** participación en modalidad póster en el Congreso Multidisciplinario IEEE Cinvestav (CMIC) 2026, Simposio de Propagación y Antenas, 16 de octubre de 2026, Cinvestav Zacatenco. Las imágenes `img/n22-poster-cmic2026.jpg` (150 ppp) y `img/n22-reconocimiento-cmic2026.jpg` (130 ppp) salieron de los PDF, que están en `productividad/`. La 22 lleva el póster y la 23 el reconocimiento; un clic en cualquiera abre su PDF en otra pestaña (no avanza la diapositiva). Nombres en formato IEEE: iniciales del nombre y apellidos completos (los dos apellidos unidos con guion se conservan): «C. G. Pérez-Nava, M. Silva-Hernández y P. Martínez-Ortiz». La tarjeta con la referencia completa en formato IEEE se quitó el 2026-11-28 (pedido del usuario: no va en la diapositiva); los datos se centraron junto al póster. «3.er» sale del pie del póster.
 
 **Datos de la conclusión y de las problemáticas** (todos salen de `CLAUDE.md`):
 
