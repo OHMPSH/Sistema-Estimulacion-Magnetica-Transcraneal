@@ -133,6 +133,13 @@ body.sin-cursor, body.sin-cursor * { cursor: none !important; }
 /* Modo miniatura (dentro de la ventana del orador) */
 body.miniatura #contador, body.miniatura #progreso, body.miniatura #ayuda { display: none !important; }
 
+/* Tabla de costos (diapositiva 20) */
+.tabla-costos { width: 100%; border-collapse: collapse; font-family: Calibri, 'Carlito', 'Liberation Sans', sans-serif; font-size: 12.5px; line-height: 1.15; color: #1B1B1B; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.tabla-costos th { background: #6D1D45; color: #fff; font-weight: 700; padding: 4px 6px; text-align: right; }
+.tabla-costos td { padding: 2.5px 6px; border-bottom: 1px solid #E6D9DF; text-align: right; vertical-align: top; }
+.tabla-costos th:first-child, .tabla-costos td:first-child { text-align: left; }
+.tabla-costos tr.grupo td { background: #F5EEF1; color: #6D1D45; font-weight: 700; padding-top: 4px; padding-bottom: 4px; }
+
 /* ---------- Impresión / PDF: una diapositiva por página de 10 × 5,625 in ---------- */
 @page { size: 10in 5.625in; margin: 0; }
 @media print {

@@ -217,10 +217,10 @@ Sin cambios en el sistema (`server/`, `frontend/`, `firmware/`, `app/`, `nginx/`
 
 **Qué es:**
 
-- `presentacion/` es la presentación del examen en HTML: 16:9, 23 diapositivas y sin conexión.
+- `presentacion/` es la presentación del examen en HTML: 16:9, 24 diapositivas (desde el 2026-11-29) y sin conexión.
 - Parte de una conversión fiel de `Presentacion_TMS_v18.pptx`, con diapositivas rehechas o nuevas a pedido del usuario.
 - Se abre con doble clic en `index.html` (Chrome o Edge).
-- `presentacion/LEEME.md` explica cómo presentarla, las notas del orador (tecla N), el PDF (Ctrl + P, 23 páginas), los pasos y las figuras, y qué cambió frente al pptx.
+- `presentacion/LEEME.md` explica cómo presentarla, las notas del orador (tecla N), el PDF (Ctrl + P, 24 páginas), los pasos y las figuras, y qué cambió frente al pptx.
 - **Es distinta de `docs/presentacion/`** (las figuras de Anatomy y su `03-anatomy/ESTADO-FIGURA.md`), que no se toca salvo para copiar de ahí lo que el usuario pida.
 
 **Publicada en GitHub Pages:** https://ohmpsh.github.io/Sistema-Estimulacion-Magnetica-Transcraneal/
@@ -246,10 +246,11 @@ Sin cambios en el sistema (`server/`, `frontend/`, `firmware/`, `app/`, `nginx/`
 | 16–17 | Tecnologías, con los textos corregidos y los mismos nombres y logos |
 | 18 | Base de datos, con el entidad-relación real de `setup_db.sql` |
 | 19 | Problemáticas en el desarrollo |
-| 20 | Conclusión, con una animación en ciclo del sistema |
-| 21 | Trabajo a futuro (2026-11-28, lo pidió el asesor): tres columnas (mesa y electrónica, medición, software y validación) con los pendientes de 0.9 y del póster. El de los apagones de la Pico 2 W se quitó a pedido del usuario (2026-11-28); siguen en la 19 como problemática «en estudio» |
-| 22 | Productividad (2026-11-28, lo pidió el asesor): el póster del CMIC 2026 con sus datos (sin la referencia IEEE: se quitó el 2026-11-28 a pedido del usuario, y los datos se centraron junto al póster); un clic abre su PDF (`presentacion/productividad/`) |
-| 23 | Reconocimiento del CMIC 2026, en grande (el usuario pidió separarlo al final) |
+| 20 | «Tabla de costos» (2026-11-29, pedido del usuario): solo el título; la tabla se llenará después |
+| 21 | Conclusión, con una animación en ciclo del sistema |
+| 22 | Trabajo a futuro (2026-11-28, lo pidió el asesor): tres columnas (mesa y electrónica, medición, software y validación) con los pendientes de 0.9 y del póster. El de los apagones de la Pico 2 W se quitó a pedido del usuario (2026-11-28); siguen en la 19 como problemática «en estudio». Desde el 2026-11-29 «Software y validación» tiene un tercer pendiente: llevar el sistema a internet |
+| 23 | Productividad (2026-11-28, lo pidió el asesor): el póster del CMIC 2026 con sus datos (sin la referencia IEEE: se quitó el 2026-11-28 a pedido del usuario, y los datos se centraron junto al póster); un clic abre su PDF (`presentacion/productividad/`) |
+| 24 | Reconocimiento del CMIC 2026, en grande (el usuario pidió separarlo al final) |
 
 **Figuras** (copias en `presentacion/figuras/` con un agregado final marcado «añadido en presentacion/»; las fuentes de `docs/` no cambiaron):
 
@@ -258,6 +259,15 @@ Sin cambios en el sistema (`server/`, `frontend/`, `firmware/`, `app/`, `nginx/`
 - Cada una lleva su imagen de respaldo PNG, que se usa en el PDF y en la vista del orador.
 
 **Alineación del texto (2026-11-28, pedido del usuario):** justificados los párrafos de varias líneas con ancho suficiente (3, 5, 6, 8, 19 y 20) y el objetivo general de la 7 (a pedido); a la izquierda los títulos, etiquetas, listas y las columnas o tarjetas angostas (16, 17, 18, 21 y los bloques 11–15), donde justificar abría huecos; centrados las insignias y el pie del diagrama de la 18; sin separación silábica (Chrome no la aplica en español de forma fiable). Detalle en `presentacion/LEEME.md`, sección 6.
+
+**Cambios del 2026-11-29 (pedido del usuario: «no modifiques absolutamente nada más»):** portada con «Noviembre 2026»; el índice se llama «Tabla de contenido» (tarjeta 19 con «Costos (20), trabajo a futuro (22) y productividad (23 y 24)»); en la 3 se quitó «en modelos físicos salinos» (el trabajo no abarca el modelo físico; la tarjeta «Equipo existente» de la 17 todavía lo dice porque no se pidió); en la 5, 3 h por componente y 9 h en promedio para las tres; en la 16, sin «(Expo)» y logo de MicroPython en «Firmware» (`img/n16-micropython.png`); en la 17, foto de la bobina doble D en «Equipo existente» (`img/n17-bobina-doble-d.png`, recorte de la Figura 3.23 de la tesis, hecho con WPF porque no hay Pillow); diapositiva 20 «Tabla de costos» en blanco y las siguientes recorridas (21 conclusión, 22 trabajo a futuro, 23–24 productividad); en la 22, pendiente nuevo de llevar el sistema a internet. Lo anterior de esta sección usa la numeración vieja: de la 20 en adelante, súmale uno. `gh-pages` no se ha vuelto a subir con estos cambios.
+
+> **Dónde quedó la sesión del 2026-11-30 (para retomar después del compact):**
+> - **Sin commit** (el usuario los sube): `CLAUDE.md`, `presentacion/LEEME.md`, `presentacion/index.html`, `presentacion/js/notas.js` y las imágenes nuevas `presentacion/img/n16-micropython.png` y `presentacion/img/n17-bobina-doble-d.png` (git aún no las rastrea; sin ellas los logos salen rotos). `origin/main` estaba en `bc419b5`, sin la tabla de costos.
+> - **GitHub Pages pendiente:** el usuario dijo «Sí, cuando lo suba». Cuando avise que hizo push, comprobar que `origin/main` tenga «Tabla de costos» y las dos imágenes, rehacer `gh-pages` (`git archive origin/main presentacion` → carpeta temporal en el scratchpad, sin `herramientas/`, `.nojekyll`, `git init -b gh-pages`, commit, `git push -f https://github.com/OHMPSH/Sistema-Estimulacion-Magnetica-Transcraneal.git gh-pages`) y verificar el enlace (curl buscando «Tabla de costos»). En Windows, previsualizar con la entrada `presentacion-windows` de `.claude/launch.json` (puerto 8765).
+> - **Esperando un mensaje del usuario:** le di un prompt para la sesión de su trabajo escrito (la tesis). Esa sesión solo lee `presentacion/index.html` y devuelve un bloque para esta sesión con **Sección A** (cambios de texto: «Texto actual» exacto → «Texto nuevo» exacto, fuente en la tesis y motivo; objetivos 7 y 8 palabra por palabra del protocolo; filas de la tabla de costos si la tesis las tiene) y **Sección B** (guion por diapositiva de 17 a 20 min, tono natural, marcas [AVANZAR] y [CAMBIO DE PRESENTADOR], preguntas probables del jurado). No comunicarse con esa sesión. **Al recibirlo:** comprobar que cada «texto actual» coincida con `index.html` antes de cambiarlo; avisar si un texto nuevo no cabe en su caja en lugar de recortarlo; poner el guion de cada diapositiva en `js/notas.js` (claves 1–24, entre comillas invertidas; se ve con la tecla N); verificar en el navegador y actualizar el LEEME y esta sección.
+> - Pendiente mencionado al usuario y no hecho: la tarjeta «Equipo existente» de la 17 todavía dice «modelos físicos salinos».
+> - **Hecho el 2026-11-30 (con el bloque de la sesión de la tesis; el usuario eligió qué aplicar):** objetivos de la 7 (literal, 23 px) y la 8 (abreviados sin cambiar el significado); «de unas 9 horas a cerca de 30 minutos» en la 6; tabla de costos completa en la 20 (Tabla 26 de la tesis, total $156,172.71 MXN, clases `.tabla-costos`); sin MFB en la 22; guion en `js/notas.js`. El usuario rechazó el resto (imanes, Nginx «no aplicado», cambios de hardware de la 17, títulos nuevos, 76 min, 216 puntos) y pidió conservar las 9 horas y el pendiente de internet. Detalle en `presentacion/LEEME.md`. Sin commit y sin subir a `gh-pages`.
 
 **Términos y siglas (2026-11-28, pedido del usuario):** traducidos los anglicismos innecesarios (drivers → controladores, phantoms → modelos físicos, Edge Computing, app, shield, Sensado, 3-DOF, STEP/DIR, WLAN, seq); se quedan Dashboard (decisión del usuario), backend y frontend, y términos técnicos sin equivalente usual. Los objetivos (7 y 8) no se tocan: deben coincidir con el protocolo. Cada sigla se describe una vez: en el texto corrido (ESIME, IoT, SAVD, MVC, USB, MFB) o en una nota `.nota-siglas` en la esquina inferior (8, 12–18 y 22; la de la 8 tiene SQL y MVC, que así queda descrito dos veces, a pedido del usuario). Lista completa en `presentacion/LEEME.md`, sección 6.
 
